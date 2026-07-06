@@ -1,0 +1,16 @@
+{
+  "name": "ivan-hrabcak-eu",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.0",
+    "@fontsource/fraunces": "^5.2.0",
+    "@fontsource/work-sans": "^5.2.0"
+  }
+}

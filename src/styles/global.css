@@ -1,0 +1,126 @@
+:root {
+  color-scheme: dark;
+
+  /* Tonewood — dark (espresso walnut) */
+  --bg: #211714;
+  --surface: #2b1f1a;
+  --line: #3d2e26;
+  --accent: #c8963f;
+  --accent-bright: #e0b565;
+  --ink: #f2e9dc;
+  --ink-dim: #a8968a;
+  --ink-faint: #7a6a5c;
+  --accent-glow: rgba(200, 150, 63, 0.18);
+
+  --font-display: 'Fraunces', 'Fraunces Fallback', serif;
+  --font-body: 'Work Sans', 'Work Sans Fallback', sans-serif;
+
+  --content-width: 42rem;
+  --gutter: 2.75rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Tonewood — light (maple/cream) */
+  --bg: #f4ede1;
+  --surface: #ffffff;
+  --line: #ddcdb5;
+  --accent: #9c6b2e;
+  --accent-bright: #b98338;
+  --ink: #2a1e18;
+  --ink-dim: #6f5c4d;
+  --ink-faint: #9c8a7a;
+  --accent-glow: rgba(156, 107, 46, 0.16);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --bg: #f4ede1;
+    --surface: #ffffff;
+    --line: #ddcdb5;
+    --accent: #9c6b2e;
+    --accent-bright: #b98338;
+    --ink: #2a1e18;
+    --ink-dim: #6f5c4d;
+    --ink-faint: #9c8a7a;
+    --accent-glow: rgba(156, 107, 46, 0.16);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
